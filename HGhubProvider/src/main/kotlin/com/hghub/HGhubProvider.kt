@@ -49,7 +49,9 @@ import javax.crypto.spec.SecretKeySpec
  * 这里自行解密并落到缓存目录，用 file:// 交给 CloudStream 显示。
  */
 class HGhubProvider : MainAPI() {
-    override var mainUrl = "https://hust.zekpkeusp.cc"
+    // 线路池：19 个高校前缀 × zekpkeusp.cc / kplsifomz.cc，2026-12-02 实测 32/38 可用
+    // 境内需代理/VPN；换线路直接改这一行即可
+    override var mainUrl = "https://xjtu.zekpkeusp.cc"
     override var name = "HGHub"
     override val supportedTypes = setOf(TvType.TvSeries, TvType.Movie, TvType.Anime)
     override var lang = "zh"
